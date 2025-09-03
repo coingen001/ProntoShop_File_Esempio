@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Guida ProntoShop.cloud</title>
+  <style>
+    :root{--ink:#0f172a;--muted:#475569;--card:#fff;--bg:#f7f7f7;--brand:#1a73e8}
+    body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink)}
+    .wrap{max-width:680px;margin:10vh auto;padding:24px;background:var(--card);border-radius:12px;box-shadow:0 8px 24px rgba(2,6,23,.08)}
+    h2{margin:0 0 .25rem 0}
+    p{margin:.5rem 0;color:var(--muted)}
+    ul{margin:.5rem 0 .75rem 1rem}
+    .timer{font-size:2rem;font-weight:700;margin:1rem 0}
+    .btn{display:inline-block;margin-top:.5rem;padding:.65rem 1rem;background:var(--brand);color:#fff;text-decoration:none;border-radius:8px}
+    .muted{font-size:.9rem;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h2>Benvenuto 👋</h2>
+    <p>Questo foglio è in sola lettura e ha finalità dimostrative.</p>
+    <p>Il sito collegato è: <a id="targetLink" href="#" target="_blank" rel="noopener">Tech</a>, che mantiene in funzione i dati reali.</p>
+    <p>La visibilità di questo file serve unicamente a mostrare come vengono strutturati e gestiti i prodotti all’interno di <strong>ProntoShop.cloud</strong>.</p>
+    <p><strong>In sintesi:</strong></p>
+    <ul>
+      <li>Non è necessario modificare i contenuti.</li>
+      <li>Le colonne riportano Nome, Categoria, Prezzo, Descrizione e gli altri campi usati per popolare lo shop online.</li>
+      <li>La compilazione del foglio in versione attiva consente di rendere i prodotti immediatamente disponibili sul sito.</li>
+    </ul>
+
+    <div class="timer">Reindirizzamento tra <span id="count">10</span> secondi…</div>
+    <a id="cta" class="btn" href="#" target="_blank" rel="noopener">Apri subito</a>
+    <p class="muted">Se il reindirizzamento non parte automaticamente, usa il pulsante qui sopra.</p>
+  </main>
+
+  <script>
+    // Legge ?url=... e ?t=...
+    const qs = new URLSearchParams(location.search);
+    const target = qs.get('url') || 'https://prontoshop.short.gy/Tech';
+    const seconds = Math.max(1, parseInt(qs.get('t') || '10', 10));
+
+    // Applica link e countdown
+    const linkEl = document.getElementById('targetLink');
+    const btnEl  = document.getElementById('cta');
+    const countEl= document.getElementById('count');
+
+    linkEl.href = target;
+    btnEl.href  = target;
+
+    let count = seconds;
+    countEl.textContent = count;
+    const iv = setInterval(() => {
+      count -= 1;
+      if (count <= 0) {
+        clearInterval(iv);
+        window.location.replace(target);
+      } else {
+        countEl.textContent = count;
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
