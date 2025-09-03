@@ -20,45 +20,49 @@
   <main class="wrap">
     <h2>Benvenuto 👋</h2>
     <p>Questo foglio è in sola lettura e ha finalità dimostrative.</p>
-    <p>Il sito collegato è: <a id="targetLink" href="#" target="_blank" rel="noopener">Tech</a>, che mantiene in funzione i dati reali.</p>
-    <p>La visibilità di questo file serve unicamente a mostrare come vengono strutturati e gestiti i prodotti all’interno di <strong>ProntoShop.cloud</strong>.</p>
+    <p>Il sito Tech rimane <a id="targetLink" href="#" target="_blank" rel="noopener">Tech</a>, ma verrai reindirizzato al <strong>#gsheet demo</strong> tra poco.</p>
+    <p>La visibilità di questo file serve solo a mostrare come sono strutturati i prodotti su <strong>ProntoShop.cloud</strong>.</p>
     <p><strong>In sintesi:</strong></p>
     <ul>
-      <li>Non è necessario modificare i contenuti.</li>
-      <li>Le colonne riportano Nome, Categoria, Prezzo, Descrizione e gli altri campi usati per popolare lo shop online.</li>
-      <li>La compilazione del foglio in versione attiva consente di rendere i prodotti immediatamente disponibili sul sito.</li>
+      <li>Non modificare i contenuti.</li>
+      <li>Le colonne includono Nome, Categoria, Prezzo, Descrizione e altri campi.</li>
+      <li>La compilazione del foglio attivo popola lo shop online.</li>
     </ul>
 
-    <div class="timer">Reindirizzamento tra <span id="count">10</span> secondi…</div>
-    <a id="cta" class="btn" href="#" target="_blank" rel="noopener">Apri subito</a>
-    <p class="muted">Se il reindirizzamento non parte automaticamente, usa il pulsante qui sopra.</p>
+    <div class="timer">Redirezione tra <span id="count">10</span> secondi…</div>
+    <a id="cta" class="btn" href="#" target="_blank" rel="noopener">Apri ora</a>
+    <p class="muted">Se il redirect non parte, usa il pulsante qui sopra.</p>
   </main>
 
   <script>
-    // Legge ?url=... e ?t=...
+    // Parametri URL ?url=Tech & ?demoUrl=demo & ?t=10
     const qs = new URLSearchParams(location.search);
-    const target = qs.get('url') || 'https://prontoshop.short.gy/Tech';
+    const techUrl = qs.get('url') || 'https://prontoshop.short.gy/Tech';
+    const demoUrl = qs.get('demoUrl') || 'https://prontoshop.short.gy/gsheet_prodotti_demo';
     const seconds = Math.max(1, parseInt(qs.get('t') || '10', 10));
 
-    // Applica link e countdown
     const linkEl = document.getElementById('targetLink');
     const btnEl  = document.getElementById('cta');
-    const countEl= document.getElementById('count');
+    const countEl = document.getElementById('count');
 
-    linkEl.href = target;
-    btnEl.href  = target;
+    linkEl.href = techUrl;
+    btnEl.href = demoUrl;
 
     let count = seconds;
     countEl.textContent = count;
     const iv = setInterval(() => {
       count -= 1;
+      countEl.textContent = count;
       if (count <= 0) {
         clearInterval(iv);
-        window.location.replace(target);
-      } else {
-        countEl.textContent = count;
+        window.location.replace(demoUrl);
       }
     }, 1000);
+
+    btnEl.addEventListener('click', function(e) {
+      e.preventDefault();
+      window.location.replace(demoUrl);
+    });
   </script>
 </body>
 </html>
